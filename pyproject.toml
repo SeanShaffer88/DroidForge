@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "DroidForge"
+version = "1.0.0"
+description = "Small, fast, CLI-first Android build and test runner. Builds, installs, runs, and tests one Android project with the Gradle wrapper and adb. No IDE."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Sean Shaffer" }]
+requires-python = ">=3.9"
+keywords = ["android", "gradle", "adb", "cli", "build"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+droidforge = "droidforge.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["droidforge*"]
