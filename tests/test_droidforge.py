@@ -65,6 +65,7 @@ def fake(monkeypatch):
 def project(tmp_path):
     """A minimal fake Android project with a Groovy build file."""
     (tmp_path / "gradlew").write_text("#!/bin/sh\n")
+    (tmp_path / "gradlew.bat").write_text("@echo off\n")
     app = tmp_path / "app"
     app.mkdir()
     (app / "build.gradle").write_text(GROOVY)
